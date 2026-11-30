@@ -6,8 +6,7 @@ const User = require("../models/User");
 //CREATE RECIPES
 router.post("/", async (req, res) => {
     try {
-        // const newRecipe = await new Recipe(req.body).save();
-        // res.status(200).json(newRecipe);
+
       const user = await User.findById(req.body.createdBy);
 
     if (!user) {
@@ -33,29 +32,12 @@ router.post("/", async (req, res) => {
     }
 });
 
-// GET ALL EXTRA
-// router.get("/", async (req, res) => {
-//     const { mealType, tag, q } = req.query;
-  
-//     try {
-//       const filter = {};
-  
-//       if (mealType) filter.mealType = mealType;
-//       if (tag) filter.tags = { $in: [tag] };
-//       if (q) filter.title = { $regex: q, $options: "i" };
-  
-//       const recipes = await Recipe.find(filter).sort({ createdAt: -1 });
-//       res.status(200).json(recipes);
-//     } catch (err) {
-//       res.status(500).json(err);
-//     }
-//   });
 
-//GET ALL simple
+
+
 router.get("/", async (req, res) => {
     try {
-      // const recipes = await Recipe.find();
-      // res.status(200).json(recipes);
+     
       const userId = req.query.userId;
 
       if(!userId){
@@ -103,7 +85,7 @@ router.get("/", async (req, res) => {
         sitemap += '    <priority>1.0</priority>\n';
         sitemap += '  </url>\n';
 
-        // Nyilvános receptek dinamikus listája
+       
         recipes.forEach(recipe => {
             sitemap += '  <url>\n';
             sitemap += `    <loc>https://milegyenavacsora.hu/recipe/${recipe._id}</loc>\n`;
@@ -124,7 +106,7 @@ router.get("/", async (req, res) => {
         res.status(500).send('Szerver hiba');
     }
 });
-// GET ONE (single recipe oldalhoz)
+
 router.get("/:id", async (req, res) => {
     try {
       const recipe = await Recipe.findById(req.params.id);
@@ -134,7 +116,7 @@ router.get("/:id", async (req, res) => {
     }
   });
 
-  //EDIT RECIPES
+
   router.put("/:id", async (req, res) => {
     try {
       const updated = await Recipe.findByIdAndUpdate (
@@ -148,7 +130,7 @@ router.get("/:id", async (req, res) => {
     }
   })
 
-  //DELETE RECIPES
+ 
   router.delete("/:id", async(req,res) => {
     try{
       const recipe = await Recipe.findById(req.params.id);

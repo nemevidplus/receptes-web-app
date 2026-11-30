@@ -4,7 +4,7 @@ import "./writerecipe.css";
 import Header from "../../components/header/Header";
 import axios from "../../utils/axiosInstance";
 import bg from "../../assets/mealplan16.jpg";
-// import bgVideo from "../../assets/fozz-video.mp4";
+
 
 export default function WriteRecipe() {
 
@@ -74,22 +74,7 @@ const {user} = useContext (Context);
       createdBy: user._id,
     };
 
-  
 
-    // if (file) {
-    //   const data = new FormData();
-      
-     
-    //   data.append("file", file);
-     
-
-    //   try {
-    //     const uploadRes =await axios.post( "/upload", data);
-    //     newRecipe.photo = uploadRes.data.url;
-    //   } catch (err) {
-    //     console.log("Upload failed", err);
-    //   }
-    // }
 
     if (file) {
       const data = new FormData();

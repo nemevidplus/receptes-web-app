@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import axios from "../../utils/axiosInstance";
 import "./mealplan.css"
 import Header from "../header/Header";
-import bg from "../../assets/mealplan19.jpg";
 import bgc from "../../assets/mealplan19.png";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
@@ -210,64 +209,6 @@ useEffect(() => {
     return `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dateStr}/${dateStr}`;
   };
   
-  // const generateShoppingList = () => {
-  //   const ingredientsMap = {};
-  //   const itemsToProcess = plan?.items?.filter(item => selectedItems.includes(item._id));
-  
-  //   itemsToProcess?.forEach((item) => {
-  //     const recipeIngs = item.recipeId?.ingredients || [];
-      
-  //     recipeIngs.forEach((ing) => {
-  //       if (!ing) return;
-  
-  //       let name, amount = 0, unit = "";
-  
-        
-  //       if (typeof ing === 'string') {
-  //         name = ing;
-  //       } 
-       
-  //       else if (typeof ing === 'object') {
-  //         name = ing.name;
-  //         amount = parseFloat(ing.amount) || 0;
-  //         unit = ing.unit || "";
-  //       }
-  
-  //       if (!name) return;
-  
-  //       const key = name.toLowerCase().trim();
-  
-  //       if (ingredientsMap[key]) {
-  //         // Csak akkor adunk hozzá, ha van értelmezhető mennyiség
-  //         if (amount > 0) ingredientsMap[key].amount += amount;
-  //       } else {
-  //         ingredientsMap[key] = {
-  //           name: name,
-  //           amount: amount,
-  //           unit: unit
-  //         };
-  //       }
-  //     });
-  //   });
-  
-  //   return Object.values(ingredientsMap);
-  // };
-
-  // const sendEmailList = () => {
-  //   const list = generateShoppingList();
-  //   if (list.length === 0) return;
-  
-  //   // Lista szöveges formátumba alakítása
-  //   const listText = list
-  //     .map(ing => `- ${ing.amount > 0 ? ing.amount : ""} ${ing.unit} ${ing.name}`)
-  //     .join('%0D%0A'); // Ez a kód felel az újsorért az e-mailben
-  
-  //   const subject = encodeURIComponent("Heti bevásárlólista");
-  //   const body = encodeURIComponent("Szia! Itt a heti bevásárlólista:\n\n") + listText;
-  
-  //   // Megnyitja az alapértelmezett levelezőt
-  //   window.location.href = `mailto:?subject=${subject}&body=${body}`;
-  // };
 
   const shoppingList = generateShoppingListFromItems(plan?.items, selectedItems);
 
@@ -447,7 +388,7 @@ useEffect(() => {
                     ⋮
                   </button>
 
-                  {/* Felugró akciómenü mobilon, ha rákattintasz a 3 pöttyre */}
+                  {/* Felugró akciómenü mobilon a 3 pöttyre */}
                   {mobileActiveId === item._id && (
                     <div 
                       className="mealCardOverlay"
@@ -666,7 +607,7 @@ useEffect(() => {
                 </button>
                 <button
       className="deleteMyPlanBtn"
-      style={{ backgroundColor: "#ff4d4d", padding: "5px 10px", fontSize: "14px" }} // Opcionális gyors formázás
+      style={{ backgroundColor: "#ff4d4d", padding: "5px 10px", fontSize: "14px" }} 
       onClick={() => mealPlanDelete(p._id)}
     >
       🗑️ Törlés
@@ -765,19 +706,7 @@ useEffect(() => {
         <h2>🛒 Bevásárlólista</h2>
         <button onClick={() => setShowShoppingModal(false)}>×</button>
       </div>
-      
-      {/* <div className="shoppingListContent">
-        <ul>
-          {generateShoppingList().map((ing, index) => (
-            <li key={index} className="shoppingItem">
-              <input type="checkbox" id={`ing-${index}`} />
-              <label htmlFor={`ing-${index}`}>
-                {ing.amount > 0 ? ing.amount : ""} {ing.unit} {ing.name}
-              </label>
-            </li>
-          ))}
-        </ul>
-      </div> */}
+
 
       <div className="shoppingListContent">
   <ul>
